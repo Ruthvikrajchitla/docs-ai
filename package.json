@@ -1,0 +1,20 @@
+{
+  "name": "ai-conversation-exporter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "website",
+    "extension"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=website",
+    "dev:ext": "npm run dev --workspace=extension",
+    "build": "npm run build --workspace=extension && node scripts/zip-extension.js && npm run build --workspace=website",
+    "build:ext": "npm run build --workspace=extension && node scripts/zip-extension.js",
+    "build:web": "npm run build --workspace=website"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,214 @@
+#ace-export-root {
+  --ace-primary: #6366f1;
+  --ace-primary-hover: #4f46e5;
+  --ace-bg: #ffffff;
+  --ace-text: #0f172a;
+  --ace-shadow: 0 8px 32px rgba(15, 23, 42, 0.18);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  z-index: 2147483646;
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+}
+
+#ace-export-root.ace-dark {
+  --ace-bg: #1e293b;
+  --ace-text: #f1f5f9;
+  --ace-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.ace-fab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: var(--ace-primary);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--ace-shadow);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.ace-fab:hover {
+  background: var(--ace-primary-hover);
+  transform: translateY(-2px);
+}
+
+.ace-fab:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
+.ace-panel {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 0;
+  width: 300px;
+  max-height: min(85vh, 520px);
+  overflow-y: auto;
+  background: var(--ace-bg);
+  color: var(--ace-text);
+  border-radius: 16px;
+  box-shadow: var(--ace-shadow);
+  padding: 16px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ace-panel.ace-open {
+  display: flex;
+}
+
+.ace-panel h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ace-panel label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+}
+
+.ace-panel select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: var(--ace-bg);
+  color: var(--ace-text);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.ace-format-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.ace-format-btn {
+  padding: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ace-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.ace-format-btn:hover {
+  border-color: var(--ace-primary);
+  background: rgba(99, 102, 241, 0.08);
+}
+
+.ace-progress {
+  font-size: 11px;
+  opacity: 0.8;
+  min-height: 16px;
+}
+
+.ace-progress-bar {
+  height: 4px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.ace-progress-fill {
+  height: 100%;
+  background: var(--ace-primary);
+  transition: width 0.2s;
+  width: 0%;
+}
+
+.ace-export-active {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+.ace-export-active[hidden] {
+  display: none !important;
+}
+
+.ace-exporting-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ace-primary);
+  flex: 1;
+  min-width: 0;
+}
+
+#ace-export-root.ace-dark .ace-export-active {
+  background: rgba(99, 102, 241, 0.2);
+}
+
+.ace-format-btn:disabled,
+.ace-panel select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ace-cancel-btn {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ace-cancel-btn:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.ace-debug {
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+.ace-debug summary {
+  cursor: pointer;
+  font-weight: 600;
+  opacity: 0.75;
+  user-select: none;
+}
+
+.ace-debug-body {
+  margin: 8px 0 0;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.06);
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+#ace-export-root.ace-dark .ace-debug-body {
+  background: rgba(0, 0, 0, 0.25);
+}
